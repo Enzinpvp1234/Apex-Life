@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172a3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Apex Life">
+  <meta name="description" content="Apex Life — sua vida, seu ritmo, seu ápice.">
+  <title>Apex Life</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apex-life-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/apex-life-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/extras.css">
+  <link rel="stylesheet" href="css/appearance.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div><strong>APEX LIFE</strong><small>YOUR PERSONAL SPACE</small></div>
+      </div>
+      <div class="side-label">SEUS ESPAÇOS</div>
+      <div id="workspace-list" class="workspace-list"></div>
+      <button class="side-add" id="new-workspace">＋ Novo workspace</button>
+      <div class="sidebar-bottom">
+        <button class="nav-button" id="open-themes">◐ <span>Personalização</span></button>
+        <button class="nav-button" id="open-settings">⚙ <span>Configurações</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+        <div class="breadcrumb"><span>APEX LIFE</span><b>/</b><strong id="current-workspace-name">Meu espaço</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="top-add" title="Adicionar módulo">＋</button>
+          <button class="avatar" id="open-profile" title="Perfil">A</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow" id="today-label"></div>
+            <h1 id="greeting">Vamos organizar suas ideias.</h1>
+            <p class="subtitle">Monte um espaço que funcione do seu jeito.</p>
+          </div>
+          <button class="primary-button" id="add-module">＋ Adicionar elemento</button>
+        </div>
+
+        <div class="workspace-toolbar">
+          <div class="toolbar-left">
+            <span class="toolbar-caption">VISUALIZAÇÃO</span>
+            <div class="view-switch" role="group" aria-label="Formato do workspace">
+              <button class="view-button active" data-layout="grid" title="Grade">▦</button>
+              <button class="view-button" data-layout="columns" title="Colunas">▥</button>
+              <button class="view-button" data-layout="list" title="Lista">☷</button>
+            </div>
+          </div>
+          <button class="subtle-button" id="edit-mode">✎ <span>Editar espaço</span></button>
+        </div>
+
+        <div id="workspace" class="workspace grid-layout"></div>
+        <template id="empty-template">
+          <div class="empty-state">
+            <div class="empty-art"><span>＋</span><i></i><i></i></div>
+            <h2>Seu espaço começa aqui.</h2>
+            <p>Adicione calendários, tarefas, notas e tudo o que fizer sentido para sua rotina.</p>
+            <button class="primary-button" id="empty-add">Explorar módulos</button>
+            <small>DICA: pressione e segure uma área vazia para entrar no modo de edição.</small>
+          </div>
+        </template>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="catalog-overlay" aria-hidden="true">
+    <section class="modal catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalog-title">
+      <div class="modal-head">
+        <div><div class="eyebrow">PERSONALIZE SEU ESPAÇO</div><h2 id="catalog-title">Adicionar elemento</h2><p>Escolha o que você quer trazer para seu Workspace.</p></div>
+        <button class="icon-button close-modal" data-close="catalog-overlay" aria-label="Fechar">×</button>
+      </div>
+      <input class="search-input" id="module-search" type="search" placeholder="Buscar módulo..." aria-label="Buscar módulo" autocomplete="off" data-autofocus>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="onboarding-overlay" aria-hidden="true">
+    <section class="modal onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+      <div class="onboarding-brand"><div class="brand-mark large">A</div><div class="eyebrow">BEM-VINDA AO</div><h2 id="onboarding-title">APEX LIFE</h2><p>Your life. Your pace. Your apex.</p></div>
+      <div class="onboarding-copy"><h3>Como você quer começar?</h3><p>Você pode mudar tudo depois. Este espaço é seu.</p></div>
+      <div class="start-options">
+        <button class="start-option" data-start="blank"><span>＋</span><b>Começar do zero</b><small>Um espaço em branco, pronto para suas ideias.</small></button>
+        <button class="start-option" data-start="template"><span>▦</span><b>Usar um modelo</b><small>Uma base organizada para personalizar.</small></button>
+        <button class="start-option" data-start="guided"><span>✧</span><b>Configuração guiada</b><small>Escolha algumas preferências iniciais.</small></button>
+      </div>
+      <button class="text-button" id="skip-onboarding">Decidir depois</button>
+    </section>
+  </div>
+
+  <div class="overlay" id="themes-overlay" aria-hidden="true">
+    <section class="modal appearance-modal" role="dialog" aria-modal="true" aria-labelledby="themes-title">
+      <div class="modal-head"><h2 id="themes-title">Personalização</h2><button class="icon-button close-modal" data-close="themes-overlay" aria-label="Fechar">×</button></div>
+      <div id="theme-editor"></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="settings-overlay" aria-hidden="true">
+    <section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head"><div><div class="eyebrow">APEX LIFE</div><h2 id="settings-title">Configurações</h2><p>Preferências do aplicativo.</p></div><button class="icon-button close-modal" data-close="settings-overlay">×</button></div>
+      <div class="settings-row"><div><b>Modo de edição</b><small>Permitir reorganizar os elementos.</small></div><button class="toggle" id="settings-edit-toggle" role="switch" aria-checked="false" aria-label="Modo de edição"></button></div>
+      <div class="settings-row"><div><b>Workspace atual</b><small id="settings-workspace-name"></small></div><button class="outline-button" id="rename-workspace">Renomear</button></div>
+      <div class="settings-row"><div><b>Reiniciar apresentação inicial</b><small>Mostrar novamente as opções de início.</small></div><button class="outline-button" id="restart-onboarding">Reiniciar</button></div>
+      <div class="settings-row"><div><b>Dados neste aparelho</b><small>Os dados ficam no navegador em que você usa o aplicativo.</small></div><div class="btn-pair"><span class="status-pill" id="storage-status">LOCAL</span><button type="button" class="outline-button" id="storage-persist">Pedir proteção</button></div></div>
+    </section>
+  </div>
+
+  <div class="overlay" id="editor-overlay" aria-hidden="true">
+    <section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="modal-head"><h2 id="editor-title"></h2><button class="icon-button close-modal" data-close="editor-overlay" aria-label="Fechar">×</button></div>
+      <div id="editor-body"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/app.js"></script>
+  <script src="js/modules.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/appearance.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
